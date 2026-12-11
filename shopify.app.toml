@@ -1,0 +1,14 @@
+name = "Pokemon Inventory App"
+client_id = "75942f3d6115d26d0cca20ad9a2bfe05"
+application_url = "https://game-shopp.netlify.app"
+embedded = true
+
+[access_scopes]
+scopes = ""
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "https://game-shopp.netlify.app/api/shopify/webhooks"
