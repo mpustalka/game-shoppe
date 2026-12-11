@@ -38,19 +38,19 @@ export function verifyShopifyIdToken(token: string, shop: string, apiKey: string
     if (header.alg !== "HS256") return false
 
     const expected = createHmac("sha256", secret)
-      .update(\`\${headerPart}.\${payloadPart}\`)
+      .update(headerPart + "." + payloadPart)
       .digest()
     const supplied = Buffer.from(signaturePart, "base64url")
     if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return false
 
     const claims = JSON.parse(Buffer.from(payloadPart, "base64url").toString("utf8")) as ShopifyIdTokenClaims
     const now = Math.floor(Date.now() / 1000)
-    const destination = \`https://\${shop}\`
+    const destination = "https://" + shop
 
     return (
       claims.aud === apiKey &&
       claims.dest === destination &&
-      claims.iss === \`\${destination}/admin\` &&
+      claims.iss === destination + "/admin" &&
       typeof claims.exp === "number" &&
       claims.exp > now &&
       (typeof claims.nbf !== "number" || claims.nbf <= now)
