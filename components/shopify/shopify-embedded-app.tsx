@@ -22,21 +22,19 @@ export function ShopifyEmbeddedApp() {
       if (!shop) throw new Error("The Shopify store domain is missing from the app URL.")
 
       const idToken = await window.shopify.idToken()
-      const response = await fetch("/api/shopify/token", {
+      const response = await fetch("/api/shopify/token?shop=" + encodeURIComponent(shop), {
         method: "POST",
         headers: {
-          Authorization: \`Bearer \${idToken}\`,
-          "Content-Type": "application/json",
+          Authorization: "Bearer " + idToken,
           Accept: "application/json",
         },
-        body: JSON.stringify({ shop }),
         cache: "no-store",
       })
       const result = await response.json().catch(() => null)
       if (!response.ok) throw new Error(result?.error || "Shopify store authorization failed.")
 
       setStatus("connected")
-      setMessage(\`Connected to \${result.shop}. Your Pokémon inventory remains separate from this Shopify store.\`)
+      setMessage("Connected to " + result.shop + ". Your Pokémon inventory remains separate from this Shopify store.")
     } catch (error) {
       setStatus("error")
       setMessage(error instanceof Error ? error.message : "Unable to connect this Shopify store.")
