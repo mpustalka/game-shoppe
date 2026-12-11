@@ -24,8 +24,6 @@ export async function POST(request: NextRequest) {
 
     if (topic === "app/uninstalled") {
       const { error } = await createAdminClient().from("shopify_installations").update({
-        access_token_encrypted: "",
-        refresh_token_encrypted: "",
         uninstalled_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }).eq("shop_domain", shop)
