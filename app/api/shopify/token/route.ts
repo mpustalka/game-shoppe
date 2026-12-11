@@ -21,9 +21,16 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const untrustedShop = new URL(request.headers.get("origin") || request.nextUrl.origin).hostname
-    const shopFromHeader = request.nextUrl.searchParams.get("shop") || ""
-    const shop = normalizeShopDomain(shopFromHeader || untrustedShop)
+    const shopFromQuery = request.nextUrl.searchParams.get("shop") || ""
+    let shopCandidate = shopFromQuery
+    if (!shopCandidate) {
+      const payloadPart = idToken.split(".")[1]
+      if (!payloadPart) throw new Error("Malformed Shopify ID token.")
+      const untrustedClaims = JSON.parse(Buffer.from(payloadPart, "base64url").toString("utf8")) as { dest?: string }
+      if (!untrustedClaims.dest) throw new Error("Shopify ID token did not include a store destination.")
+      shopCandidate = new URL(untrustedClaims.dest).hostname
+    }
+    const shop = normalizeShopDomain(shopCandidate)
     const { apiKey, apiSecret } = getShopifyCredentials()
     const claims = verifyShopifyIdToken(idToken, shop, apiKey, apiSecret)
     if (!claims) {
