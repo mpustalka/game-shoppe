@@ -20,6 +20,7 @@ const PUBLIC_PATHS = [
   "/share",
   "/store",
   "/business/signup",
+  "/shopify",
 ]
 
 function isPublicPath(pathname: string) {
