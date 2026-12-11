@@ -14,6 +14,7 @@ declare global {
 export function ShopifyEmbeddedApp() {
   const [status, setStatus] = useState<"loading" | "connected" | "error">("loading")
   const [message, setMessage] = useState("Connecting this Shopify store…")
+  const [products, setProducts] = useState<Array<{ id: string; title: string; status: string; totalInventory: number; featuredImage?: { url: string; altText?: string | null } | null }>>([])
 
   const connect = useCallback(async () => {
     try {
@@ -33,8 +34,16 @@ export function ShopifyEmbeddedApp() {
       const result = await response.json().catch(() => null)
       if (!response.ok) throw new Error(result?.error || "Shopify store authorization failed.")
 
+      const freshIdToken = await window.shopify.idToken()
+      const productsResponse = await fetch(`/api/shopify/products?shop=${encodeURIComponent(shop)}`, {
+        headers: { Authorization: `Bearer ${freshIdToken}` },
+        cache: "no-store",
+      })
+      const productsResult = await productsResponse.json().catch(() => null)
+      if (!productsResponse.ok) throw new Error(productsResult?.error || "Connected, but could not read store products.")
+      setProducts(productsResult.products || [])
       setStatus("connected")
-      setMessage(`Connected to ${result.shop}. Your store authorization is saved securely.`)
+      setMessage(`Connected to ${result.shop}. Loaded your latest Shopify products.`)
     } catch (error) {
       setStatus("error")
       setMessage(error instanceof Error ? error.message : "Unable to connect this Shopify store.")
@@ -57,7 +66,26 @@ export function ShopifyEmbeddedApp() {
         <h1 className="mt-3 text-3xl font-bold">Pokémon Inventory</h1>
         <p className="mt-3 text-white/65">{message}</p>
         {status === "loading" && <p className="mt-6 text-sm text-white/40">Waiting for Shopify authentication…</p>}
-        {status === "connected" && <p className="mt-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-200">Store connected successfully.</p>}
+        {status === "connected" && (
+          <>
+            <p className="mt-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-200">Store connected successfully.</p>
+            <div className="mt-7">
+              <h2 className="text-lg font-semibold">Recent Shopify products</h2>
+              {products.length === 0 ? (
+                <p className="mt-3 text-sm text-white/50">No products were returned by Shopify.</p>
+              ) : (
+                <ul className="mt-3 divide-y divide-white/10">
+                  {products.map((product) => (
+                    <li key={product.id} className="flex items-center justify-between gap-4 py-3">
+                      <span className="min-w-0 truncate text-sm">{product.title}</span>
+                      <span className="shrink-0 text-xs text-white/50">{product.totalInventory} in stock · {product.status.toLowerCase()}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </>
+        )}
         {status === "error" && (
           <button
             type="button"
