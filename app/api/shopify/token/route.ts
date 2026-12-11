@@ -1,0 +1,95 @@
+import { NextRequest, NextResponse } from "next/server"
+
+import { createAdminClient } from "@/lib/supabase/admin"
+import {
+  encryptShopifyToken,
+  getShopifyCredentials,
+  normalizeShopDomain,
+} from "@/lib/shopify/security"
+
+export const runtime = "nodejs"
+export const dynamic = "force-dynamic"
+
+type ShopifyIdTokenClaims = {
+  aud?: string
+  dest?: string
+  exp?: number
+}
+
+function readUntrustedClaims(token: string): ShopifyIdTokenClaims | null {
+  try {
+    const parts = token.split(".")
+    if (parts.length !== 3) return null
+    return JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as ShopifyIdTokenClaims
+  } catch {
+    return null
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const idToken = request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1]
+    if (!idToken) return NextResponse.json({ error: "A Shopify App Bridge ID token is required." }, { status: 401 })
+
+    const claims = readUntrustedClaims(idToken)
+    const { apiKey, apiSecret } = getShopifyCredentials()
+    if (claims?.aud !== apiKey || !claims.dest || !claims.exp || claims.exp <= Math.floor(Date.now() / 1000)) {
+      return NextResponse.json({ error: "The Shopify session token is invalid or expired." }, { status: 401 })
+    }
+
+    const shop = normalizeShopDomain(new URL(claims.dest).hostname)
+    const exchange = await fetch(`https://${shop}/admin/oauth/access_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
+      body: new URLSearchParams({
+        client_id: apiKey,
+        client_secret: apiSecret,
+        grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
+        subject_token: idToken,
+        subject_token_type: "urn:ietf:params:oauth:token-type:id_token",
+        requested_token_type: "urn:shopify:params:oauth:token-type:offline-access-token",
+        expiring: "1",
+      }),
+      cache: "no-store",
+    })
+    if (!exchange.ok) {
+      console.error("Shopify token exchange rejected the session", exchange.status)
+      return NextResponse.json({ error: "Shopify did not authorize this store session." }, { status: 401 })
+    }
+
+    const tokens = await exchange.json() as {
+      access_token?: string
+      refresh_token?: string
+      expires_in?: number
+      refresh_token_expires_in?: number
+      scope?: string
+    }
+    if (!tokens.access_token || !tokens.refresh_token || !tokens.expires_in) {
+      return NextResponse.json({ error: "Shopify returned an incomplete expiring offline token response." }, { status: 502 })
+    }
+
+    const now = new Date()
+    const { error } = await createAdminClient().from("shopify_installations").upsert({
+      shop_domain: shop,
+      access_token_encrypted: encryptShopifyToken(tokens.access_token),
+      refresh_token_encrypted: encryptShopifyToken(tokens.refresh_token),
+      access_token_expires_at: new Date(now.getTime() + tokens.expires_in * 1000).toISOString(),
+      refresh_token_expires_at: tokens.refresh_token_expires_in
+        ? new Date(now.getTime() + tokens.refresh_token_expires_in * 1000).toISOString()
+        : null,
+      scopes: (tokens.scope || "").split(",").map((scope) => scope.trim()).filter(Boolean),
+      installed_at: now.toISOString(),
+      uninstalled_at: null,
+      updated_at: now.toISOString(),
+    }, { onConflict: "shop_domain" })
+
+    if (error) {
+      console.error("Unable to persist Shopify installation", error)
+      return NextResponse.json({ error: "Shopify authorized the store, but saving its connection failed." }, { status: 500 })
+    }
+    return NextResponse.json({ ok: true, shop })
+  } catch (error) {
+    console.error("Shopify token exchange error", error)
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to authenticate Shopify session." }, { status: 500 })
+  }
+}
