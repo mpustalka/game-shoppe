@@ -18,7 +18,6 @@ const PUBLIC_PATHS = [
   "/reset-password",
   "/auth",
   "/share",
-  "/store",
   "/business/signup",
   "/shopify",
 ]
