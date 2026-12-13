@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["192.168.1.142", "localhost", "127.0.0.1"],
+  allowedDevOrigins: [
+    "192.168.1.142",
+    "localhost",
+    "192.168.1.143",
+    "127.0.0.1",
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -20,7 +25,11 @@ const nextConfig = {
       { source: "/orders", destination: shopify, permanent: false },
       { source: "/orders/:path*", destination: shopify, permanent: false },
       { source: "/admin/store", destination: "/admin", permanent: false },
-      { source: "/admin/store/:path*", destination: "/admin", permanent: false },
+      {
+        source: "/admin/store/:path*",
+        destination: "/admin",
+        permanent: false,
+      },
     ]
   },
 }

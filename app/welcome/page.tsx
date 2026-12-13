@@ -15,7 +15,7 @@ import {
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import  Slider  from "@/components/hero/Slider"
+import Slider from "@/components/hero/Slider"
 
 /* ============================================================
    TYPES
@@ -50,37 +50,44 @@ const shopCategories: ShopCategory[] = [
   {
     name: "Apparel",
     href: shopifyCollection("clothing-deals"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/c16b289b-9434-40ea-bc23-4ae71866e7a7.png",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/c16b289b-9434-40ea-bc23-4ae71866e7a7.png",
   },
   {
     name: "Pokemon Scrub's",
     href: shopifyCollection("nursing-scub-sets"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/9ff8e214-cbe9-46ee-9b4d-8173090b6388.jpg",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/9ff8e214-cbe9-46ee-9b4d-8173090b6388.jpg",
   },
   {
     name: "Pokemon Tcg",
     href: shopifyCollection("tcg"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/e5f23822-19fb-4e02-8755-ddb410d79835.webp",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/e5f23822-19fb-4e02-8755-ddb410d79835.webp",
   },
   {
     name: "Funko Pop's & Figure's",
     href: shopifyCollection("funkos-figures"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/70f1a4ba-0727-46a4-b283-8ea39b7c9f8b.jpg",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/70f1a4ba-0727-46a4-b283-8ea39b7c9f8b.jpg",
   },
   {
     name: "Plushie's",
     href: shopifyCollection("plush"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/be39222c-0825-47d3-9143-e6cf11bcca53.jpg",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/be39222c-0825-47d3-9143-e6cf11bcca53.jpg",
   },
   {
     name: "Artwork & Decor",
     href: shopifyCollection("framed-artwork"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/a7aaa53b-ef9d-44b5-aad3-1bebd2305b7e.png",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/a7aaa53b-ef9d-44b5-aad3-1bebd2305b7e.png",
   },
   {
     name: "Pokemon Accessories",
     href: shopifyCollection("accessories"),
-    image: "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/424e6f80-bc3e-4566-9c4a-50626558444c.jpg",
+    image:
+      "https://rvnqvkfawetjsxnjauxy.supabase.co/storage/v1/object/public/store-products/2026-09/424e6f80-bc3e-4566-9c4a-50626558444c.jpg",
   },
 ]
 
@@ -176,8 +183,8 @@ function RandomChaseRow() {
   }, [])
 
   return (
-    <div className="chase-mask overflow-hidden">
-      <div className="chase-track">
+    <div className="chase-mask w-full overflow-hidden">
+      <div className="chase-track flex w-max flex-row flex-nowrap">
         {[...visibleCards, ...visibleCards].map((card, index) => (
           <article
             key={`${card.name}-${index}`}
@@ -349,24 +356,54 @@ export default function WelcomePage() {
             </div>
 
             <div>
-              <p className="text-sm font-black uppercase tracking-[0.18em]">Team Rocket</p>
+              <p className="text-sm font-black uppercase tracking-[0.18em]">
+                Team Rocket
+              </p>
               <p className="-mt-0.5 text-xs text-white/45">Markets</p>
             </div>
           </Link>
 
           <div className="hidden items-center gap-7 text-sm font-semibold text-white/60 lg:flex">
-            <a href={SHOPIFY_STORE_URL} {...shopLinkProps} className="transition hover:text-white">Store</a>
-            <a href={shopifyCollection("new-arrivals")} {...shopLinkProps} className="transition hover:text-white">New Arrivals</a>
-            <a href={shopifyCollection("holiday-exclusives")} {...shopLinkProps} className="transition hover:text-white">Holiday Exclusives</a>
-            <a href={shopifyCollection("clothing-deals")} {...shopLinkProps} className="transition hover:text-white">Deals</a>
+            <a
+              href={SHOPIFY_STORE_URL}
+              {...shopLinkProps}
+              className="transition hover:text-white"
+            >
+              Store
+            </a>
+            <a
+              href={shopifyCollection("new-arrivals")}
+              {...shopLinkProps}
+              className="transition hover:text-white"
+            >
+              New Arrivals
+            </a>
+            <a
+              href={shopifyCollection("holiday-exclusives")}
+              {...shopLinkProps}
+              className="transition hover:text-white"
+            >
+              Holiday Exclusives
+            </a>
+            <a
+              href={shopifyCollection("clothing-deals")}
+              {...shopLinkProps}
+              className="transition hover:text-white"
+            >
+              Deals
+            </a>
           </div>
 
           <div className="flex items-center gap-2">
-            <Button asChild variant="ghost" className="hidden text-white hover:bg-white/10 hover:text-white sm:inline-flex">
+            <Button
+              asChild
+              variant="ghost"
+              className="hidden text-white hover:bg-white/10 hover:text-white sm:inline-flex"
+            >
               <Link href="/login">Sign In</Link>
             </Button>
 
-                        {/* Business actions in the top nav (explicit link buttons so text + color are reliable) */}
+            {/* Business actions in the top nav (explicit link buttons so text + color are reliable) */}
             <Link
               href="/business/signup"
               className="ml-3 inline-flex h-10 items-center justify-center rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-4 text-sm font-black text-zinc-950 shadow-lg hover:from-amber-300 hover:to-yellow-300"
@@ -386,7 +423,6 @@ export default function WelcomePage() {
 
       {/* HERO SLIDER (replaces previous hero grid) */}
       <Slider />
-
 
       {/* ============================================================
           SMALL FEATURE TICKER
@@ -464,7 +500,6 @@ export default function WelcomePage() {
 
             <h2 className="text-5xl font-black leading-[0.88] tracking-[-0.055em] sm:text-6xl lg:text-[64px]">
               Your Collection.
-
               <span className="block bg-gradient-to-r from-blue-600 via-indigo-500 to-rose-500 bg-clip-text text-transparent">
                 Simplified.
               </span>
@@ -483,9 +518,7 @@ export default function WelcomePage() {
                 </div>
 
                 <div>
-                  <p className="font-bold text-slate-950">
-                    Track Inventory
-                  </p>
+                  <p className="font-bold text-slate-950">Track Inventory</p>
 
                   <p className="mt-0.5 text-sm text-slate-500">
                     Keep every card, finish, and condition organized.
@@ -499,9 +532,7 @@ export default function WelcomePage() {
                 </div>
 
                 <div>
-                  <p className="font-bold text-slate-950">
-                    Build Binders
-                  </p>
+                  <p className="font-bold text-slate-950">Build Binders</p>
 
                   <p className="mt-0.5 text-sm text-slate-500">
                     Create custom binders and showcase your collection.
@@ -515,9 +546,7 @@ export default function WelcomePage() {
                 </div>
 
                 <div>
-                  <p className="font-bold text-slate-950">
-                    Analyze Value
-                  </p>
+                  <p className="font-bold text-slate-950">Analyze Value</p>
 
                   <p className="mt-0.5 text-sm text-slate-500">
                     Track trends and portfolio value in real time.
@@ -531,9 +560,7 @@ export default function WelcomePage() {
                 </div>
 
                 <div>
-                  <p className="font-bold text-slate-950">
-                    Share &amp; Trade
-                  </p>
+                  <p className="font-bold text-slate-950">Share &amp; Trade</p>
 
                   <p className="mt-0.5 text-sm text-slate-500">
                     Connect with collectors around the world.
@@ -718,22 +745,49 @@ export default function WelcomePage() {
             </div>
 
             <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-              <Button asChild className="h-10 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-5 text-sm font-black text-zinc-950 hover:from-amber-300 hover:to-yellow-300">
+              <Button
+                asChild
+                className="h-10 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-5 text-sm font-black text-zinc-950 hover:from-amber-300 hover:to-yellow-300"
+              >
                 <a href={SHOPIFY_STORE_URL} {...shopLinkProps}>
                   Shop Store
                 </a>
               </Button>
 
-              <Button asChild variant="outline" className="h-10 rounded-xl border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10 hover:text-white">
-                <a href={shopifyCollection("new-arrivals")} {...shopLinkProps}>New Arrivals</a>
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-xl border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10 hover:text-white"
+              >
+                <a href={shopifyCollection("new-arrivals")} {...shopLinkProps}>
+                  New Arrivals
+                </a>
               </Button>
 
-              <Button asChild variant="outline" className="h-10 rounded-xl border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10 hover:text-white">
-                <a href={shopifyCollection("holiday-exclusives")} {...shopLinkProps}>Holiday Exclusives</a>
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-xl border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10 hover:text-white"
+              >
+                <a
+                  href={shopifyCollection("holiday-exclusives")}
+                  {...shopLinkProps}
+                >
+                  Holiday Exclusives
+                </a>
               </Button>
 
-              <Button asChild variant="outline" className="h-10 rounded-xl border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10 hover:text-white">
-                <a href={shopifyCollection("clothing-deals")} {...shopLinkProps}>Deals</a>
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-xl border-white/15 bg-white/5 px-5 text-sm font-bold text-white hover:bg-white/10 hover:text-white"
+              >
+                <a
+                  href={shopifyCollection("clothing-deals")}
+                  {...shopLinkProps}
+                >
+                  Deals
+                </a>
               </Button>
             </div>
           </div>
@@ -757,9 +811,7 @@ export default function WelcomePage() {
 
           <h2 className="mt-2 text-3xl font-black tracking-[-0.045em] sm:text-4xl lg:text-5xl">
             Every card. Every finish.{" "}
-            <span className="text-white/35">
-              Every variant.
-            </span>
+            <span className="text-white/35">Every variant.</span>
           </h2>
         </div>
 
@@ -768,72 +820,71 @@ export default function WelcomePage() {
         </div>
       </section>
 
-     {/* ============================================================
+      {/* ============================================================
     READY TO START YOUR JOURNEY
 ============================================================ */}
 
-<section className="relative isolate overflow-hidden border-t border-white/10 bg-[#091326]">
-  {/* YOUR CLEAN BACKGROUND IMAGE */}
-  <img
-    src="/welcome-journey-bg.png"
-    alt=""
-    aria-hidden="true"
-    className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
-  />
+      <section className="relative isolate overflow-hidden border-t border-white/10 bg-[#091326]">
+        {/* YOUR CLEAN BACKGROUND IMAGE */}
+        <img
+          src="/welcome-journey-bg.png"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 -z-30 h-full w-full object-cover object-center"
+        />
 
-  {/* Subtle overlay so the live text stays readable */}
-  <div className="absolute inset-0 -z-20 bg-black/10" />
+        {/* Subtle overlay so the live text stays readable */}
+        <div className="absolute inset-0 -z-20 bg-black/10" />
 
-  <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_45%,rgba(5,9,18,.18),transparent_48%)]" />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_45%,rgba(5,9,18,.18),transparent_48%)]" />
 
-  {/* LIVE CONTENT */}
-  <div className="relative mx-auto flex min-h-[470px] max-w-7xl items-center justify-center px-5 py-20 sm:px-8 lg:min-h-[520px] lg:px-10">
-    <div className="relative z-20 mx-auto max-w-4xl text-center">
-      <p className="text-xs font-black uppercase tracking-[0.42em] text-amber-300 sm:text-sm">
-        Your Collection Starts Here
-      </p>
+        {/* LIVE CONTENT */}
+        <div className="relative mx-auto flex min-h-[470px] max-w-7xl items-center justify-center px-5 py-20 sm:px-8 lg:min-h-[520px] lg:px-10">
+          <div className="relative z-20 mx-auto max-w-4xl text-center">
+            <p className="text-xs font-black uppercase tracking-[0.42em] text-amber-300 sm:text-sm">
+              Your Collection Starts Here
+            </p>
 
-      <h2 className="mt-5 text-5xl font-black leading-[0.92] tracking-[-0.055em] text-white sm:text-6xl lg:text-[72px]">
-        Ready to Start Your{" "}
-        <span className="bg-gradient-to-r from-orange-300 via-orange-400 to-rose-500 bg-clip-text text-transparent">
-          Journey?
-        </span>
-      </h2>
+            <h2 className="mt-5 text-5xl font-black leading-[0.92] tracking-[-0.055em] text-white sm:text-6xl lg:text-[72px]">
+              Ready to Start Your{" "}
+              <span className="bg-gradient-to-r from-orange-300 via-orange-400 to-rose-500 bg-clip-text text-transparent">
+                Journey?
+              </span>
+            </h2>
 
-      <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">
-        Create your free account and start building your collection today. Get exclusive benefits as an active user.
-      </p>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/85 sm:text-lg">
+              Create your free account and start building your collection today.
+              Get exclusive benefits as an active user.
+            </p>
 
-      <div className="mx-auto mt-8 flex max-w-xl flex-col justify-center gap-3 sm:flex-row">
-        <Button
-          size="lg"
-          asChild
-          className="h-14 flex-1 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-9 text-base font-black text-zinc-950 shadow-[0_15px_45px_rgba(251,191,36,.32)] hover:from-amber-300 hover:to-yellow-300"
-        >
-          <Link href="/login?mode=signup">
-            Sign Up Free
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
+            <div className="mx-auto mt-8 flex max-w-xl flex-col justify-center gap-3 sm:flex-row">
+              <Button
+                size="lg"
+                asChild
+                className="h-14 flex-1 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 px-9 text-base font-black text-zinc-950 shadow-[0_15px_45px_rgba(251,191,36,.32)] hover:from-amber-300 hover:to-yellow-300"
+              >
+                <Link href="/login?mode=signup">
+                  Sign Up Free
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
 
-        <Button
-          size="lg"
-          asChild
-          variant="outline"
-          className="h-14 flex-1 rounded-xl border-white/35 bg-black/25 px-9 text-base font-bold text-white backdrop-blur-md hover:bg-black/40 hover:text-white"
-        >
-          <Link href="/login">
-            Sign In
-          </Link>
-        </Button>
-      </div>
+              <Button
+                size="lg"
+                asChild
+                variant="outline"
+                className="h-14 flex-1 rounded-xl border-white/35 bg-black/25 px-9 text-base font-bold text-white backdrop-blur-md hover:bg-black/40 hover:text-white"
+              >
+                <Link href="/login">Sign In</Link>
+              </Button>
+            </div>
 
-      <p className="mt-9 text-[10px] font-black uppercase tracking-[0.45em] text-white/75 sm:text-xs">
-        Same Passion · A Brighter Future
-      </p>
-    </div>
-  </div>
-</section>
+            <p className="mt-9 text-[10px] font-black uppercase tracking-[0.45em] text-white/75 sm:text-xs">
+              Same Passion · A Brighter Future
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* ============================================================
           FOOTER
@@ -857,10 +908,7 @@ export default function WelcomePage() {
               Create Account
             </Link>
 
-            <Link
-              href="/login"
-              className="transition hover:text-white"
-            >
+            <Link href="/login" className="transition hover:text-white">
               Sign In
             </Link>
           </div>
