@@ -107,11 +107,6 @@ const primaryNavigation: NavItem[] = [
     icon: BookOpen,
   },
   {
-    name: "Store",
-    href: "/store",
-    icon: ShoppingBag,
-  },
-  {
     name: "Analytics",
     href: "/analytics",
     icon: BarChart3,
@@ -307,8 +302,8 @@ const businessManagementNavigation: NavItem[] = [
  */
 const adminNavigation: NavItem[] = [
   {
-    name: "Manage Store",
-    href: "/admin/store",
+    name: "Admin Panel",
+    href: "/admin",
     icon: Store,
   },
 ]

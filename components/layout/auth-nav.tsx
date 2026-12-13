@@ -470,18 +470,6 @@ export function AuthNav() {
 
             <DropdownMenuSeparator className="bg-white/10" />
 
-            <DropdownMenuItem
-              asChild
-            >
-              <Link
-                href="/orders"
-                className="cursor-pointer rounded-xl text-white/70 focus:bg-white/10 focus:text-white"
-              >
-                <ShoppingBag className="mr-2 h-4 w-4 text-rose-400" />
-                My Orders
-              </Link>
-            </DropdownMenuItem>
-
             {isSuperAdmin && (
               <DropdownMenuItem
                 asChild

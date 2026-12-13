@@ -198,11 +198,15 @@ export default function DashboardPage() {
                 size="lg"
                 className="h-12 rounded-xl bg-rose-600 px-6 font-bold text-white shadow-lg shadow-rose-950/30 hover:bg-rose-500"
               >
-                <Link href="/store">
+                <a
+                  href="https://www.evileevee.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <ShoppingBag className="mr-2 h-5 w-5" />
                   Shop Now
                   <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+                </a>
               </Button>
             </div>
           </div>
