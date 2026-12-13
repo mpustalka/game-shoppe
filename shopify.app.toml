@@ -6,9 +6,18 @@ embedded = true
 [access_scopes]
 scopes = ""
 
+[auth]
+redirect_urls = [
+  "https://game-shopp.netlify.app/shopify"
+]
+
 [webhooks]
 api_version = "2026-10"
 
 [[webhooks.subscriptions]]
 topics = ["app/uninstalled"]
 uri = "https://game-shopp.netlify.app/api/shopify/webhooks"
+
+[network_access]
+allowed_sources = []
+allowed_navigation_hosts = []

@@ -7,6 +7,7 @@ import { useInventory } from "@/lib/inventory-context"
 import { TrialBanner } from "@/components/billing/trial-banner"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { ShopifyConnection } from "@/components/shopify/shopify-connection"
 
 import {
   AlertTriangle,
@@ -80,6 +81,7 @@ export default function DashboardPage() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#070708] text-white">
+      <ShopifyConnection />
       <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_10%_0%,rgba(225,29,72,.16),transparent_28%),radial-gradient(circle_at_92%_7%,rgba(127,29,29,.14),transparent_28%)]" />
 
       <div className="mx-auto max-w-[1500px] px-3 py-4 sm:px-5 sm:py-6 lg:px-8 lg:py-8">
@@ -133,7 +135,7 @@ export default function DashboardPage() {
               </Button>
             </div>
           </div>
-                </section>
+        </section>
 
         {/* =====================================================
             STORE PROMOTION
@@ -247,9 +249,7 @@ export default function DashboardPage() {
           <div className="overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.035] sm:rounded-[30px]">
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-5 sm:px-6">
               <div>
-                <p className="text-lg font-bold sm:text-xl">
-                  Recent Inventory
-                </p>
+                <p className="text-lg font-bold sm:text-xl">Recent Inventory</p>
                 <p className="mt-1 text-xs text-white/40 sm:text-sm">
                   Your latest cards
                 </p>
@@ -271,19 +271,12 @@ export default function DashboardPage() {
             {recentItems.length === 0 ? (
               <div className="flex min-h-64 flex-col items-center justify-center px-5 py-10 text-center">
                 <Layers3 className="h-10 w-10 text-white/25" />
-                <p className="mt-4 font-semibold">
-                  Your inventory is empty
-                </p>
+                <p className="mt-4 font-semibold">Your inventory is empty</p>
                 <p className="mt-1 text-sm text-white/40">
                   Browse a set or add your first card.
                 </p>
-                <Button
-                  asChild
-                  className="mt-5 bg-rose-600 hover:bg-rose-500"
-                >
-                  <Link href="/sets">
-                    Browse Sets
-                  </Link>
+                <Button asChild className="mt-5 bg-rose-600 hover:bg-rose-500">
+                  <Link href="/sets">Browse Sets</Link>
                 </Button>
               </div>
             ) : (
@@ -297,19 +290,14 @@ export default function DashboardPage() {
                     <div className="flex gap-3">
                       <div className="h-24 w-[68px] shrink-0 overflow-hidden rounded-xl bg-white/5">
                         <img
-                          src={
-                            item.customImage ||
-                            item.card.images.small
-                          }
+                          src={item.customImage || item.card.images.small}
                           alt={item.card.name}
                           className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
                         />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-bold">
-                          {item.card.name}
-                        </p>
+                        <p className="truncate font-bold">{item.card.name}</p>
                         <p className="mt-1 truncate text-xs text-white/40">
                           {item.card.set.name} · #{item.card.number}
                         </p>
@@ -338,9 +326,7 @@ export default function DashboardPage() {
                               Value
                             </p>
                             <p className="font-bold text-rose-300">
-                              {money(
-                                Number(item.price ?? 0),
-                              )}
+                              {money(Number(item.price ?? 0))}
                             </p>
                           </div>
 
@@ -359,9 +345,7 @@ export default function DashboardPage() {
           <div className="rounded-[26px] border border-white/10 bg-white/[0.035] p-5 sm:rounded-[30px] sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-lg font-bold sm:text-xl">
-                  Quick Actions
-                </p>
+                <p className="text-lg font-bold sm:text-xl">Quick Actions</p>
                 <p className="mt-1 text-xs text-white/40 sm:text-sm">
                   Jump back into your workflow
                 </p>
@@ -437,10 +421,7 @@ export default function DashboardPage() {
                     </span>
 
                     <img
-                      src={
-                        item.customImage ||
-                        item.card.images.small
-                      }
+                      src={item.customImage || item.card.images.small}
                       alt={item.card.name}
                       className="h-14 w-10 shrink-0 rounded-md object-contain"
                     />
@@ -457,8 +438,7 @@ export default function DashboardPage() {
                     <div className="shrink-0 text-right">
                       <p className="text-sm font-bold text-rose-300">
                         {money(
-                          Number(item.price ?? 0) *
-                            Number(item.quantity ?? 0),
+                          Number(item.price ?? 0) * Number(item.quantity ?? 0),
                         )}
                       </p>
                       <p className="text-[10px] text-white/30">
@@ -477,9 +457,7 @@ export default function DashboardPage() {
                 <Search className="h-5 w-5 text-rose-400" />
               </div>
               <div>
-                <p className="text-lg font-bold sm:text-xl">
-                  Keep building
-                </p>
+                <p className="text-lg font-bold sm:text-xl">Keep building</p>
                 <p className="text-xs text-white/40 sm:text-sm">
                   Find the next card for your collection
                 </p>
@@ -497,9 +475,7 @@ export default function DashboardPage() {
                 variant="outline"
                 className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/sets">
-                  English Sets
-                </Link>
+                <Link href="/sets">English Sets</Link>
               </Button>
 
               <Button
@@ -507,9 +483,7 @@ export default function DashboardPage() {
                 variant="outline"
                 className="border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/japanese-sets">
-                  Japanese
-                </Link>
+                <Link href="/japanese-sets">Japanese</Link>
               </Button>
             </div>
           </div>
