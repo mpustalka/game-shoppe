@@ -12,6 +12,9 @@ import {
 import {
   createClient,
 } from "@/lib/supabase/server"
+import {
+  createAdminClient,
+} from "@/lib/supabase/admin"
 
 export const dynamic =
   "force-dynamic"
@@ -92,10 +95,12 @@ export async function GET() {
     })
   }
 
+  const admin = createAdminClient()
+
   const {
     data: company,
     error: companyError,
-  } = await supabase
+  } = await admin
     .from("companies")
     .select(
       `

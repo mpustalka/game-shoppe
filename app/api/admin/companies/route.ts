@@ -301,37 +301,22 @@ export async function DELETE(request: Request) {
   }
 
   const url = new URL(request.url)
-
   const id = url.searchParams.get("id")?.trim() ?? ""
 
   if (!id) {
     return NextResponse.json(
-      {
-        error: "Company id is required",
-      },
-      {
-        status: 400,
-      },
+      { error: "Company id is required" },
+      { status: 400 },
     )
   }
 
   try {
     const admin = createAdminClient()
 
-    /**
-     * Check all Auth users first.
-     *
-     * We don't want to delete a company
-     * while user metadata still references it.
-     */
     const { data: userData, error: userError } =
-      await admin.auth.admin.listUsers({
-        perPage: 1000,
-      })
+      await admin.auth.admin.listUsers({ perPage: 1000 })
 
-    if (userError) {
-      throw userError
-    }
+    if (userError) throw userError
 
     const assignedUsers = userData.users.filter(
       (user) => user.user_metadata?.company_id === id,
@@ -343,24 +328,55 @@ export async function DELETE(request: Request) {
           error: `This company still has ${assignedUsers.length} user${
             assignedUsers.length === 1 ? "" : "s"
           } assigned to it. Move or remove those users first.`,
-
           userCount: assignedUsers.length,
         },
+        { status: 409 },
+      )
+    }
+
+    // Never delete a company that still has membership records.
+    const { data: memberships, error: membershipError } = await admin
+      .from("company_members")
+      .select("id")
+      .eq("company_id", id)
+      .limit(1)
+
+    if (membershipError) throw membershipError
+
+    if (memberships && memberships.length > 0) {
+      return NextResponse.json(
         {
-          status: 409,
+          error:
+            "This company still has membership records. Remove those memberships first.",
         },
+        { status: 409 },
+      )
+    }
+
+    // Never detach a Shopify store by deleting its company.
+    const { data: installations, error: installationError } = await admin
+      .from("shopify_installations")
+      .select("shop_domain")
+      .eq("company_id", id)
+      .limit(1)
+
+    if (installationError) throw installationError
+
+    if (installations && installations.length > 0) {
+      return NextResponse.json(
+        {
+          error:
+            "This company still has a linked Shopify store. Unlink the store before deleting the company.",
+        },
+        { status: 409 },
       )
     }
 
     const { error } = await admin.from("companies").delete().eq("id", id)
 
-    if (error) {
-      throw error
-    }
+    if (error) throw error
 
-    return NextResponse.json({
-      ok: true,
-    })
+    return NextResponse.json({ ok: true })
   } catch (error) {
     console.error("Admin company DELETE failed:", error)
 
@@ -369,9 +385,7 @@ export async function DELETE(request: Request) {
         error:
           error instanceof Error ? error.message : "Unable to delete company",
       },
-      {
-        status: 500,
-      },
+      { status: 500 },
     )
   }
 }
