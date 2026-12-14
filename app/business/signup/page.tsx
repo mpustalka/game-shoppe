@@ -670,10 +670,23 @@ export default function BusinessSignupPage() {
         },
       )
 
-      router.push(
-        data?.next ||
-          "/login?business=created",
-      )
+      const handoffToken =
+        new URLSearchParams(
+          window.location.search,
+        ).get("handoff")
+
+      const nextPath =
+        handoffToken &&
+        /^[A-Za-z0-9_-]{43}$/.test(
+          handoffToken,
+        )
+          ? `/shopify/link?handoff=${encodeURIComponent(
+              handoffToken,
+            )}`
+          : data?.next ||
+            "/login?business=created"
+
+      router.push(nextPath)
 
       router.refresh()
     } catch (error) {

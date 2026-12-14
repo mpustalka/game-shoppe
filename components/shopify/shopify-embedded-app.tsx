@@ -14,6 +14,8 @@ declare global {
 export function ShopifyEmbeddedApp() {
   const [status, setStatus] = useState<"loading" | "connected" | "error">("loading")
   const [message, setMessage] = useState("Connecting this Shopify store…")
+  const [shopDomain, setShopDomain] = useState("")
+  const [linking, setLinking] = useState(false)
 
   const connect = useCallback(async () => {
     try {
@@ -33,6 +35,7 @@ export function ShopifyEmbeddedApp() {
       const result = await response.json().catch(() => null)
       if (!response.ok) throw new Error(result?.error || "Shopify store authorization failed.")
 
+      setShopDomain(result.shop)
       setStatus("connected")
       setMessage("Connected to " + result.shop + ". Your Pokémon inventory remains separate from this Shopify store.")
     } catch (error) {
@@ -40,6 +43,54 @@ export function ShopifyEmbeddedApp() {
       setMessage(error instanceof Error ? error.message : "Unable to connect this Shopify store.")
     }
   }, [])
+
+  const linkBusinessAccount = useCallback(async () => {
+    if (linking) return
+
+    setLinking(true)
+    setMessage("Preparing secure business account linking…")
+
+    try {
+      if (!window.shopify) {
+        throw new Error("Shopify App Bridge is unavailable. Retry the connection.")
+      }
+
+      const shop = new URLSearchParams(window.location.search).get("shop")
+      if (!shop) throw new Error("The Shopify store domain is missing.")
+
+      const idToken = await window.shopify.idToken()
+      const response = await fetch(
+        "/api/shopify/link-handoff?shop=" + encodeURIComponent(shop),
+        {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + idToken,
+            Accept: "application/json",
+          },
+          cache: "no-store",
+        },
+      )
+
+      const result = await response.json().catch(() => null)
+      if (!response.ok || !result?.token) {
+        throw new Error(result?.error || "Unable to start secure account linking.")
+      }
+
+      const destination =
+        window.location.origin +
+        "/shopify/link?handoff=" +
+        encodeURIComponent(result.token)
+
+      window.open(destination, "_top")
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to start business account linking.",
+      )
+      setLinking(false)
+    }
+  }, [linking])
 
   return (
     <main className="min-h-screen bg-[#0b0b0d] px-5 py-16 text-white">
@@ -61,6 +112,16 @@ export function ShopifyEmbeddedApp() {
           <p className="mt-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-200">
             Shopify store connection verified.
           </p>
+        )}
+        {status === "connected" && (
+          <button
+            type="button"
+            onClick={() => void linkBusinessAccount()}
+            disabled={linking}
+            className="mt-6 w-full rounded-lg bg-rose-600 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-500 disabled:opacity-50"
+          >
+            {linking ? "Preparing secure link…" : "Link business account"}
+          </button>
         )}
         {status === "error" && (
           <button
